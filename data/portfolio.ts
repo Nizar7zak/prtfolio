@@ -27,47 +27,12 @@ export interface Project {
   githubUrl?: string;
   description: string;
   platform: "Next.js" | "Framer" | "TypeScript" | "Three.js" | "Other";
-  year: { start: number; end: number };
-  /** Local card image from GitHub profile README assets */
-  image: string;
-  /** Real site screenshot or logo for preview when iframe is blocked */
-  previewImage?: string;
-  /** Centered logo preview instead of full-bleed image */
-  previewMode?: "cover" | "logo";
-  /** False when the live site blocks iframe embedding (X-Frame-Options) */
-  iframePreview?: boolean;
-}
-
-export interface Skill {
-  category: "Programming" | "Libraries/Frameworks" | "Tools/Platforms";
-  level?: "Proficient" | "Experienced" | "Familiar";
-  items: Array<{ name: string; proficiency?: number }>;
-}
-
-export type SkillIconId =
-  | "nextjs"
-  | "nodejs"
-  | "aws"
-  | "javascript"
-  | "typescript"
-  | "html"
-  | "css"
-  | "python"
-  | "github"
-  | "claude"
-  | "vercel"
-  | "docker"
-  | "sql"
-  | "react";
-
-export interface SkillCard {
-  name: string;
-  proficiency: number;
-  icon: SkillIconId;
+  year: { start: number; end: number } | "current";
 }
 
 export interface Recommendation {
   name: string;
+  excerpt: string;
   title: string;
   company: string;
   context: string;
@@ -85,7 +50,7 @@ export interface Certification {
 export interface Education {
   degree: string;
   institution: string;
-  period: { start: number; end: number };
+  period: { start: number; end: number; month: string };
   location: string;
 }
 
@@ -94,61 +59,19 @@ export const personalInfo = {
   name: "Nezar",
   lastName: "Zakout",
   title: "AI Engineer",
-  tagline: "Turning Complex Ideas into Scalable Digital Solutions",
+  tagline:
+    "I build AI tools that turn prompts and company data into apps and reports.",
   email: "nizar7zakout@gmail.com",
   phone: "+201004834232",
   phoneDisplay: "+20 100 483 4232",
   location: "Ismailia, Egypt",
-  languages: ["English", "Deutsch", "Arabic"] as const,
+  languages: ["Arabic (native)", "English (fluent)", "German (B1)"] as const,
   github: "https://github.com/Nizar7zak",
   githubUsername: "Nizar7zak",
   linkedin: "https://www.linkedin.com/in/nezar-zakout",
-  portfolio: "https://nizar-portfolio.vercel.app",
+  portfolio: "https://nizar-portfolio-orpin.vercel.app/",
   avatar: "/profile.jpg",
 };
-
-export type SemanticToken =
-  | { kind: "text"; value: string }
-  | { kind: "fn"; value: string }
-  | { kind: "ty"; value: string }
-  | { kind: "num"; value: string };
-
-/** About bio with intentional syntax tokens — not auto-highlighted prose */
-export const aboutBio: SemanticToken[] = [
-  {
-    kind: "text",
-    value:
-      "Being a developer isn't about focusing on tools and features, it's about solving problems that create real value for the business. I'm ",
-  },
-  { kind: "fn", value: "Nezar" },
-  { kind: "text", value: ", a " },
-  { kind: "ty", value: "Full-Stack Developer" },
-  { kind: "text", value: " & " },
-  { kind: "ty", value: "Certified AWS Cloud" },
-  {
-    kind: "text",
-    value:
-      ". I thrive where impact meets innovation, bringing a broad skillset and a genuine passion for solving real-world challenges. I've taught over ",
-  },
-  { kind: "num", value: "200" },
-  {
-    kind: "text",
-    value:
-      " students in cloud and full-stack software engineering, and I have hands-on experience scaling applications with ",
-  },
-  { kind: "ty", value: "React" },
-  { kind: "text", value: ", " },
-  { kind: "ty", value: "Next.js" },
-  { kind: "text", value: ", " },
-  { kind: "ty", value: "Node.js" },
-  { kind: "text", value: ", and " },
-  { kind: "ty", value: "AWS" },
-  {
-    kind: "text",
-    value:
-      ". Whether it's automating systems or mentoring the next generation of developers, I'm driven by efficiency, lifelong learning, and imagination.",
-  },
-];
 
 // Experience — from resume + GitHub README timeline (Nizar7zak/Nizar7zak)
 export const experiences: Experience[] = [
@@ -163,15 +86,15 @@ export const experiences: Experience[] = [
     website: "https://www.bayzat.com/",
     linkedIn: "https://www.linkedin.com/company/bayzat/",
     logo: "/assets/experience/bayzat.svg",
-    stack: ["Next.js", "TypeScript", "AI"],
+    stack: ["TypeScript", "Next.js", "MCP", "AWS", "WebSockets", "PostgreSQL"],
     period: {
       start: { month: "September", year: "2025" },
       end: "current",
     },
     bullets: [
-      "Built and maintained full-stack features using Next.js and React for Bayzat's work-life platform, delivering scalable and performant user-facing modules.",
-      "Collaborated across the stack, from REST API design and database integration on the backend to component architecture and state management on the frontend.",
-      "Improved code quality and developer experience by refactoring legacy modules, introducing reusable component patterns, and enforcing consistent TypeScript practices.",
+      "I built the chat interface, code editor, database viewer, and live preview for Builder. WebSockets let teams watch their Next.js app take shape.",
+      "I designed Cowork so teams can use AI agents to turn company data into slides, interactive dashboards, documents, spreadsheets, and prototypes. Teams can publish their work in Bayzat.",
+      "I designed Wardyn’s credential vault, sandboxed execution environment, and MCP access controls. The system caps AI spending for each customer.",
     ],
   },
   {
@@ -179,48 +102,47 @@ export const experiences: Experience[] = [
     title: "AI Engineer",
     company: "Metachain",
     companyFull: "Metachain",
-    location: "Remote · Egypt",
+    location: "Remote · Part-time · Egypt",
     country: "Egypt",
     countryFlag: "🇪🇬",
     website: "https://www.evnno.com/",
     linkedIn: "https://www.linkedin.com/company/m3tachain/",
     logo: "/assets/experience/metachain.png",
-    stack: ["SaaS", "OpenAI", "AWS"],
+    stack: ["PHP", "Laravel", "MySQL", "OpenAI", "Stripe"],
     period: {
       start: { month: "May", year: "2024" },
-      end: { month: "August", year: "2025" },
+      end: "current",
     },
     bullets: [
-      "Built evnno — AI landing page platform for freelancers (Next.js, Stripe, Vercel, AI generation).",
-      "Built Dozny — AI campaign and creative platform for creators (Next.js, OpenAI, AWS, Stripe).",
-      "Full-stack ownership: frontend, backend, database, and production deployments.",
+      "I built OCTO Deal Desk with PHP and Laravel to help investors screen deals and conduct due diligence. AI agents prepare reports for the investment committee.",
+      "I created evnno so freelancers can generate landing pages with AI. Each site goes live automatically when the client pays through Stripe.",
     ],
   },
   {
     id: "all-tech",
-    title: "AR Developer",
-    company: "All-Tech",
+    title: "Front End Developer",
+    company: "ALL-TECH",
     companyFull: "A-LL Creative Technology",
-    location: "Fribourg, Switzerland",
+    location: "Internship · Fribourg, Switzerland",
     country: "Switzerland",
     countryFlag: "🇨🇭",
     website: "https://a-ll.tech/",
     linkedIn: "https://www.linkedin.com/company/a-ll-creative-technology/",
     logo: "/assets/experience/all-tech.svg",
-    stack: ["Web AR", "Three.js", "Swift"],
+    stack: ["8th Wall", "Swift", "ARKit", "App Clips"],
     period: {
       start: { month: "April", year: "2023" },
       end: { month: "October", year: "2023" },
     },
     bullets: [
-      "Developed multiple AR environments with 8thWall for Swiss events, including museum showcases.",
-      "Investigated a solution for AR from scratch using React Three Fiber, enabling the team to avoid 8thWall costs.",
-      "Built a native solution using Swift and App Clip to address iOS limitations where React Three Fiber does not support AR.",
+      "I used 8th Wall to deploy augmented reality experiences for a Swiss museum showcase.",
+      "I tested React Three Fiber and an App Clip built with Swift and ARKit. Visitors could scan a QR code to launch the demo without installing the full app.",
+      "I delivered demos and a report outlining ways to reduce licensing costs.",
     ],
   },
   {
     id: "gsg",
-    title: "AWS Credited Instructor",
+    title: "AWS Certified Instructor",
     company: "Gaza Sky Geeks",
     companyFull: "Gaza Sky Geeks",
     location: "Gaza, Palestine",
@@ -229,41 +151,110 @@ export const experiences: Experience[] = [
     website: "https://gazaskygeeks.com/",
     linkedIn: "https://www.linkedin.com/company/gaza-sky-geeks/",
     logo: "/assets/experience/gsg.png",
-    stack: ["AWS", "React", "Teaching"],
+    stack: ["AWS", "Python", "React", "Express"],
     period: {
       start: { month: "March", year: "2022" },
       end: { month: "October", year: "2023" },
     },
     bullets: [
-      "Instructed over 150 students in AWS Cloud Computing, facilitating their preparation for the AWS Cloud Practitioner certification.",
-      "Taught full-stack web development focusing on React for the front end and Express.js for the back end, emphasizing teamwork and collaborative project participation.",
-      "Mentored junior developers and guided learners through their tech careers.",
+      "As Gaza’s first accredited AWS re/Start instructor, I prepared 150+ students for the AWS Cloud Practitioner exam.",
+      "I adapted the Code Academy curriculum for 200+ students and taught full-stack development through React and Express projects.",
     ],
   },
 ];
 
-// Projects — BounceGame first, then Emergency Committee → Herfa → 4co → AZR → Cons → iMinds → …
+// Portfolio projects in display order.
 export const projects: Project[] = [
+  {
+    id: "emergency-committee",
+    name: "Gaza Connect",
+    liveUrl: "https://www.gazauniversities.org/gaza-connect?language=en",
+    description:
+      "I built a moderated research portal for the Emergency Committee of Universities in Gaza. It matches academics with opportunities that fit their expertise and their university’s priorities.",
+    platform: "Next.js",
+    year: { start: 2026, end: 2026 },
+  },
+  {
+    id: "bayzat-builder",
+    name: "Bayzat Builder",
+    liveUrl: "https://www.bayzat.com/bayzat-apps",
+    description:
+      "Builder turns prompts into custom apps that connect to Bayzat’s APIs.",
+    platform: "Next.js",
+    year: "current",
+  },
+  {
+    id: "bayzat-cowork",
+    name: "Bayzat Cowork",
+    liveUrl: "https://www.bayzat.com/",
+    description:
+      "Cowork turns prompts and files into slides and interactive dashboards.",
+    platform: "Other",
+    year: "current",
+  },
+  {
+    id: "wardyn",
+    name: "Wardyn",
+    liveUrl: "",
+    description:
+      "At Bayzat, I designed the system that isolates agent tasks, protects credentials, and sets a hard spending limit for each customer.",
+    platform: "Other",
+    year: "current",
+  },
+  {
+    id: "evnno",
+    name: "evnno",
+    liveUrl: "https://www.evnno.com",
+    description:
+      "Freelancers use evnno to generate landing pages from business listings. When a client pays through Stripe, evnno publishes the site on Vercel.",
+    platform: "Next.js",
+    year: { start: 2024, end: 2025 },
+  },
+  {
+    id: "4co",
+    name: "4co",
+    liveUrl: "https://www.4co.sa",
+    description:
+      "The 4co website presents the agency’s exhibitions, conferences, and event production services in Arabic and English.",
+    platform: "Next.js",
+    year: { start: 2024, end: 2024 },
+  },
+  {
+    id: "loi",
+    name: "LOI",
+    liveUrl: "https://www.loi.sa",
+    description:
+      "LOI’s bilingual site includes a directory of legal services, a blog, and an admin dashboard.",
+    platform: "Next.js",
+    year: { start: 2024, end: 2024 },
+  },
+  {
+    id: "dozny",
+    name: "Dozny",
+    liveUrl: "https://www.dozny.com",
+    description:
+      "Dozny lets creators generate campaigns with AI, share previews with clients, and deliver the files after payment.",
+    platform: "Next.js",
+    year: { start: 2024, end: 2025 },
+  },
+  {
+    id: "octo",
+    name: "OCTO Deal Desk",
+    liveUrl: "https://octodd.com/",
+    description:
+      "At Metachain, I built a Laravel workspace where investment teams screen deals, review due diligence findings, and use AI agents to prepare committee reports.",
+    platform: "Other",
+    year: "current",
+  },
   {
     id: "bouncegame",
     name: "BounceGame",
     liveUrl: "https://bounce-game-roan.vercel.app",
     githubUrl: "https://github.com/Nizar7zak/BounceGame",
-    description: "Interactive bounce game web app.",
+    description:
+      "I built this 3D football game with React Three Fiber. Break the glass and race to the goal.",
     platform: "Three.js",
     year: { start: 2023, end: 2023 },
-    image: "/assets/cards/bouncegame.png",
-  },
-  {
-    id: "emergency-committee",
-    name: "Emergency Committee",
-    liveUrl: "https://www.gazauniversities.org",
-    githubUrl: "https://github.com/Nizar7zak/Emergency-Committee",
-    description:
-      "Unified platform for Gaza's university emergency committee. Coordinates international support, updates, priorities, and research portal for higher education in Gaza.",
-    platform: "Next.js",
-    year: { start: 2024, end: 2024 },
-    image: "/assets/cards/gaza-committee.png",
   },
   {
     id: "herfa",
@@ -271,100 +262,45 @@ export const projects: Project[] = [
     liveUrl: "https://herfa-ymtv.vercel.app",
     githubUrl: "https://github.com/Nizar7zak/herfa",
     description:
-      "Creative startup website for the Saudi market. Elegant scroll-based layout with smooth section reveals. Built with Next.js and React.",
+      "Herfa’s website uses numbered sections and scroll animations to showcase the Saudi agency’s advertising work.",
     platform: "Next.js",
     year: { start: 2024, end: 2024 },
-    image: "/assets/cards/herfa.png",
-  },
-  {
-    id: "4co",
-    name: "4co",
-    liveUrl: "https://www.4co.sa",
-    githubUrl: "https://github.com/Nizar7zak/4co",
-    description:
-      "Integrated events and marketing agency site. Exhibitions, conferences, event management, and production services. Bilingual EN/AR.",
-    platform: "Next.js",
-    year: { start: 2024, end: 2024 },
-    image: "/assets/cards/4co.png",
   },
   {
     id: "azr",
     name: "AZR",
-    liveUrl: "https://azr-brown.vercel.app",
-    githubUrl: "https://github.com/Nizar7zak/azr",
+    liveUrl: "",
     description:
-      "Corporate website with contact forms, Google Maps integration, and admin dashboard. Built with Next.js.",
+      "AZR’s Next.js website includes contact forms, Google Maps, and an admin dashboard.",
     platform: "Next.js",
     year: { start: 2024, end: 2024 },
-    image: "/assets/cards/azr.png",
   },
   {
     id: "cons",
     name: "Cons",
     liveUrl: "https://www.cons.sa",
-    description: "Saudi business marketing site built on Framer.",
+    description:
+      "The Cons website features a directory of consulting and development services alongside a blog.",
     platform: "Framer",
     year: { start: 2024, end: 2024 },
-    image: "/assets/cards/cons.png",
   },
   {
     id: "iminds",
     name: "iMinds",
     liveUrl: "https://www.iminds.sa",
-    description: "Saudi business marketing site built on Framer.",
+    description:
+      "The iMinds website shows how the company helps Saudi businesses choose and integrate technology products.",
     platform: "Framer",
     year: { start: 2024, end: 2024 },
-    image: "/assets/cards/iminds.png",
-  },
-  {
-    id: "loi",
-    name: "LOI",
-    liveUrl: "https://www.loi.sa",
-    githubUrl: "https://github.com/Nizar7zak/Loi",
-    description:
-      "LOI Legal Services. Saudi law firm site with services, competencies, blog, and super-admin dashboard. Bilingual EN/AR.",
-    platform: "Next.js",
-    year: { start: 2024, end: 2024 },
-    image: "/assets/cards/loi.png",
-  },
-  {
-    id: "evnno",
-    name: "evnno",
-    liveUrl: "https://www.evnno.com",
-    githubUrl: "https://github.com/GigGenZ/Evnno",
-    description:
-      "AI landing page platform. Turns business data into paid landing pages for freelancers. Next.js, Stripe, Vercel deploys, AI generation.",
-    platform: "Next.js",
-    year: { start: 2024, end: 2025 },
-    image: "/assets/cards/evnno.png",
-    previewImage: "/assets/previews/evnno-logo.png",
-    previewMode: "logo",
-    iframePreview: false,
-  },
-  {
-    id: "dozny",
-    name: "Dozny",
-    liveUrl: "https://www.dozny.com",
-    githubUrl: "https://github.com/GigGenZ/Nano",
-    description:
-      "AI campaign and creative platform for creators selling to clients. Share a board, get paid, deliver the full pack.",
-    platform: "Next.js",
-    year: { start: 2024, end: 2025 },
-    image: "/assets/cards/dozny.png",
-    previewImage: "/assets/previews/dozny-logo.svg",
-    previewMode: "logo",
-    iframePreview: false,
   },
   {
     id: "gamehub",
     name: "GameHub",
     liveUrl: "https://game-hub-zeta-lilac-15.vercel.app",
     githubUrl: "https://github.com/Nizar7zak/gameHub",
-    description:
-      "Modern responsive gaming web app. Pulls from RAWG API to showcase popular, upcoming, and new video games.",
+    description: "GameHub uses the RAWG API to show new and upcoming games.",
     platform: "TypeScript",
     year: { start: 2023, end: 2023 },
-    image: "/assets/cards/gamehub.png",
   },
 ];
 
@@ -376,6 +312,8 @@ export const recommendationsLinkedInUrl =
 export const recommendations: Recommendation[] = [
   {
     name: "Ahmed Abdelrahman",
+    excerpt:
+      "We are very lucky to have Nezar in the team and looking forward to achieving great things together.",
     title: "Chief Technology Officer (CTO)",
     company: "Bayzat",
     context: "My CTO at Bayzat — LinkedIn recommendation",
@@ -385,17 +323,9 @@ export const recommendations: Recommendation[] = [
     photo: "/assets/testimonials/ahmed-abdelrahman.jpg",
   },
   {
-    name: "Tom Duggan",
-    title: "Senior Software Engineer",
-    company: "Anduril Industries",
-    context: "Mentor",
-    quote:
-      "I've been mentoring Nizar for two months and he's shown a drive to learn new technologies and apply them to real-world problems. Additionally, Nizar shows great initiative with his team and seeks to lift his colleagues up as he learns new tools. Nizar is committed to self-improvement in his coding journey, is thoughtful and pragmatic in how he spends his coding time, and asks the right questions.",
-    linkedIn: "https://www.linkedin.com/in/tomduggan85/",
-    photo: "/assets/testimonials/tom-duggan.jpg",
-  },
-  {
     name: "Laurent Rime",
+    excerpt:
+      "Throughout his internship, Nezar demonstrated exceptional dedication, enthusiasm, and an impressive ability to research and develop in the Web AR domain.",
     title: "CEO",
     company: "A-LL Creative Technology",
     context: "Supervisor during internship (Web AR / Swift)",
@@ -404,20 +334,32 @@ export const recommendations: Recommendation[] = [
     linkedIn: "https://www.linkedin.com/in/laurent-rime-31714b16/",
     photo: "/assets/testimonials/laurent-rime.jpg",
   },
+  {
+    name: "Tom Duggan",
+    excerpt:
+      "He’s shown a drive to learn new technologies and apply them to real-world problems.",
+    title: "Senior Software Engineer",
+    company: "Anduril Industries",
+    context: "Mentor",
+    quote:
+      "I've been mentoring Nizar for two months and he's shown a drive to learn new technologies and apply them to real-world problems. Additionally, Nizar shows great initiative with his team and seeks to lift his colleagues up as he learns new tools. Nizar is committed to self-improvement in his coding journey, is thoughtful and pragmatic in how he spends his coding time, and asks the right questions.",
+    linkedIn: "https://www.linkedin.com/in/tomduggan85/",
+    photo: "/assets/testimonials/tom-duggan.jpg",
+  },
 ];
 
 // Education
 export const education: Education[] = [
   {
-    degree: "Bachelor's in Engineering",
+    degree: "Bachelor’s degree in engineering",
     institution: "University of Palestine",
-    period: { start: 2013, end: 2018 },
+    period: { start: 2013, end: 2018, month: "May" },
     location: "Palestine",
   },
   {
     degree: "Web Development Diploma",
     institution: "Gaza Sky Geeks (Code Academy)",
-    period: { start: 2021, end: 2021 },
+    period: { start: 2021, end: 2021, month: "Dec" },
     location: "Palestine",
   },
 ];
@@ -428,82 +370,62 @@ export const certifications: Certification[] = [
     year: 2023,
     title: "AWS Certified Developer – Associate",
     credlyUrl:
-      "https://credly.com/badges/6035d571-3bfd-42b3-bce7-bf5b8e37ae32",
+      "https://www.credly.com/badges/6035d571-3bfd-42b3-bce7-bf5b8e37ae32/public_url",
   },
   {
     year: 2022,
     title: "AWS Certified Cloud Practitioner",
     credlyUrl:
-      "https://credly.com/badges/787ad5b5-cea7-4c0f-84db-a804a7e123a2",
+      "https://www.credly.com/badges/787ad5b5-cea7-4c0f-84db-a804a7e123a2/public_url",
   },
   {
     year: 2022,
     title: "AWS Certified Solutions Architect – Associate",
     credlyUrl:
-      "https://credly.com/badges/86e4acda-da36-4c17-ad5a-3e004e38d257/public_url",
+      "https://www.credly.com/badges/86e4acda-da36-4c17-ad5a-3e004e38d257/public_url",
   },
   {
     year: 2022,
     title: "AWS re/Start Accredited Instructor",
     credlyUrl:
-      "https://credly.com/badges/8bd81c16-646e-430b-bdfe-1af02fe9a2f1/linked_in_profile",
+      "https://www.credly.com/badges/8bd81c16-646e-430b-bdfe-1af02fe9a2f1/public_url",
   },
 ];
 
-// Skills grid — matches portfolio design mock
-export const skillCards: SkillCard[] = [
-  { name: "Next.js", proficiency: 95, icon: "nextjs" },
-  { name: "Node.js", proficiency: 90, icon: "nodejs" },
-  { name: "AWS", proficiency: 88, icon: "aws" },
-  { name: "JavaScript", proficiency: 70, icon: "javascript" },
-  { name: "TypeScript", proficiency: 80, icon: "typescript" },
-  { name: "HTML", proficiency: 99, icon: "html" },
-  { name: "CSS", proficiency: 98, icon: "css" },
-  { name: "Python", proficiency: 95, icon: "python" },
-  { name: "GitHub", proficiency: 95, icon: "github" },
-  { name: "Claude", proficiency: 95, icon: "claude" },
-  { name: "Vercel", proficiency: 95, icon: "vercel" },
-  { name: "Docker", proficiency: 95, icon: "docker" },
-  { name: "SQL", proficiency: 95, icon: "sql" },
-  { name: "React", proficiency: 95, icon: "react" },
+export const skillGroups: { name: string; items: string[] }[] = [
+  {
+    name: "AI",
+    items: ["MCP", "RAG", "Multi-model LLMs", "Agent evaluation"],
+  },
+  {
+    name: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "SQL"],
+  },
+  {
+    name: "Web & data",
+    items: [
+      "Next.js",
+      "React",
+      "Node.js",
+      "Prisma",
+      "PostgreSQL",
+      "Supabase",
+      "Stripe",
+    ],
+  },
+  {
+    name: "Infrastructure",
+    items: ["Docker", "AWS", "Terraform", "GitHub Actions"],
+  },
 ];
 
-// Legacy grouped skills (reference)
-export const skills: Skill[] = [
-  {
-    category: "Programming",
-    items: [
-      { name: "JavaScript", proficiency: 95 },
-      { name: "TypeScript", proficiency: 88 },
-      { name: "HTML", proficiency: 99 },
-      { name: "CSS", proficiency: 98 },
-      { name: "SQL", proficiency: 85 },
-    ],
-  },
-  {
-    category: "Libraries/Frameworks",
-    items: [
-      { name: "React.js", proficiency: 95 },
-      { name: "Next.js", proficiency: 95 },
-      { name: "Node.js", proficiency: 90 },
-      { name: "Express.js", proficiency: 85 },
-      { name: "React Three Fiber", proficiency: 80 },
-      { name: "Three.js", proficiency: 80 },
-      { name: "Zustand", proficiency: 90 },
-      { name: "Redux", proficiency: 85 },
-      { name: "React Query", proficiency: 85 },
-    ],
-  },
-  {
-    category: "Tools/Platforms",
-    items: [
-      { name: "AWS", proficiency: 88 },
-      { name: "Git/GitHub", proficiency: 95 },
-      { name: "GitHub Actions", proficiency: 90 },
-      { name: "Docker", proficiency: 85 },
-      { name: "Vercel", proficiency: 95 },
-      { name: "Framer", proficiency: 80 },
-      { name: "Claude", proficiency: 90 },
-    ],
-  },
-];
+export const skillCards = skillGroups.flatMap(({ items }) =>
+  items.map((name) => ({ name })),
+);
+
+export const recognition = {
+  award:
+    "https://raw.githubusercontent.com/Nizar7zak/Nizar7zak/main/assets/docs/bayzat-rising-star-2025.pdf",
+  letter:
+    "https://raw.githubusercontent.com/Nizar7zak/Nizar7zak/main/assets/docs/bayzat-cto-recommendation.pdf",
+};

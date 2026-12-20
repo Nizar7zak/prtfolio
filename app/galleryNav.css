@@ -1,0 +1,107 @@
+/* Put the active tab before its panel in the keyboard order. */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  --gallery-ease: cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+.gallery > :is(.galleryTabs, .galleryCaption) {
+  order: 1;
+  margin-top: 6px;
+}
+.lightContent > :is(.galleryTabs, .galleryCaption) {
+  grid-row: 3;
+}
+.galleryCaption {
+  color: #d1d7e3;
+  text-align: center;
+  font: 12px/1.5 var(--mono);
+  padding: 7px 0;
+}
+.galleryTabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--shot-count), minmax(0, 1fr));
+  width: min(100%, calc(var(--shot-count) * 9rem));
+  margin-inline: auto;
+  box-shadow: inset 0 -1px #424958;
+}
+.galleryTabs::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 0 0;
+  width: calc(100% / var(--shot-count));
+  height: 2px;
+  background: var(--accent);
+  transform: translateX(calc(100% * var(--shot-index)));
+  pointer-events: none;
+}
+.gallery .galleryTabs button {
+  color: #bec6d3;
+  font: clamp(12px, 1.2cqw, 14px)/1.4 var(--mono);
+  min-height: 44px;
+  padding: 4px;
+  overflow-wrap: anywhere;
+  transition: none;
+}
+.gallery .galleryTabs button[aria-selected="true"] {
+  color: var(--accent);
+}
+.gallery .galleryTabs button:is(:hover, :focus-visible) {
+  color: #f4f6fa;
+}
+.gallery .browserBar a {
+  min-width: 0;
+}
+.galleryAddress {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gallery .browserBar button {
+  flex: none;
+}
+
+/* A single moving edge keeps dense UI text legible during the change. */
+.gallery :is(.browserImage, .magnifier) img {
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace:not(.still) .galleryTabs::after {
+    transition: transform 320ms var(--gallery-ease);
+  }
+  .workspace:not(.still) .galleryTabs button {
+    transition: color 140ms ease-out;
+  }
+  .gallery[data-direction="forward"] {
+    --slide-start: inset(0 0 0 100%);
+    --slide-end: inset(0 100% 0 0);
+  }
+  .gallery[data-direction="backward"] {
+    --slide-start: inset(0 100% 0 0);
+    --slide-end: inset(0 0 0 100%);
+  }
+  .workspace:not(.still) .gallery img[data-slide="enter"] {
+    animation: galleryEnter 320ms var(--gallery-ease) both;
+  }
+  .workspace:not(.still) .gallery img[data-slide="leave"] {
+    animation: galleryLeave 320ms var(--gallery-ease) both;
+  }
+}
+@keyframes galleryEnter {
+  from {
+    clip-path: var(--slide-start);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes galleryLeave {
+  from {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  to {
+    opacity: 1;
+    clip-path: var(--slide-end);
+  }
+}

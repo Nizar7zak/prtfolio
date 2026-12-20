@@ -1,0 +1,340 @@
+/* The two private projects have local, animated examples using fictional data. */
+.conceptScene {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(#22115125 0.7px, transparent 0.9px) 0 0/2cqw 2cqw,
+    linear-gradient(145deg, #f5f2ff, #d2c9fe 70%, #a69ced);
+  color: #1a1a34;
+  --highlight: #c8bcff;
+}
+.conceptScene.slides {
+  --highlight: #84f0dc;
+  background:
+    radial-gradient(#67341e27 0.7px, transparent 0.9px) 0 0/2cqw 2cqw,
+    linear-gradient(145deg, #e4f8fe, #afe3f3 76%, #82d2dc);
+}
+.demoPrompt {
+  position: absolute;
+  top: 9%;
+  left: 12%;
+  width: 76%;
+  height: 14%;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  border-radius: 2cqw;
+  font-size: 3.25cqw;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  padding: 0 2.25cqw 0 2.9cqw;
+  color: white;
+  background: #1d1a33;
+  box-shadow: 0 1.8cqw 4cqw #21103920;
+}
+.demoPrompt::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 8cqw;
+  border-left: 0.33cqw dotted #594680;
+}
+.demoPrompt svg:first-child {
+  color: var(--highlight);
+  width: 4.75cqw;
+}
+.demoPrompt svg:last-child {
+  color: #1d1a33;
+  background: var(--highlight);
+  width: 5cqw;
+  height: 5cqw;
+  padding: 0.9cqw;
+  border-radius: 50%;
+  margin-left: auto;
+  stroke-width: 2.5;
+}
+.demoTyped {
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  padding-block: 0.4em;
+}
+.demoPage {
+  position: absolute;
+  top: 31%;
+  left: 10%;
+  width: 80%;
+  height: 58%;
+  background: #fff;
+  box-shadow: 0 3cqw 5cqw #26144b22;
+  border-radius: 2cqw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.025em;
+}
+.sampleCredit {
+  position: absolute;
+  bottom: 3.3%;
+  text-align: center;
+  width: 100%;
+  font: 500 2.03cqw var(--mono);
+  color: #413b59;
+}
+.plannerTitle,
+.slideTop {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 0 4cqw;
+  min-height: 27%;
+  font-weight: 630;
+  font-size: 3.85cqw;
+  letter-spacing: -0.04em;
+  border-bottom: 1px solid #eceaf4;
+}
+.plannerTitle > svg {
+  background: #7855ef;
+  color: #fff;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  border-radius: 1.3cqw;
+  padding: 1.2cqw;
+}
+.plannerTitle span {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  font-size: 2.35cqw;
+  letter-spacing: -0.018em;
+  padding: 0.85cqw 1.5cqw;
+  background: #def7ef;
+  color: #11755a;
+  border-radius: 5cqw;
+}
+.demoWeek,
+.leaveRow {
+  display: grid;
+  grid-template-columns: 22% repeat(5, 1fr);
+  align-items: center;
+  margin: 0 4cqw;
+  height: 17%;
+  font-size: 2.6cqw;
+  font-weight: 570;
+}
+.demoWeek {
+  font-size: 2.15cqw;
+  color: #625f78;
+  text-align: center;
+}
+.demoWeek span:first-child {
+  text-align: left;
+}
+.leaveRow span {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+}
+.leaveRow i {
+  font-size: 2.1cqw;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 4cqw;
+  height: 4cqw;
+  border-radius: 50%;
+  background: #e1dbff;
+}
+.leaveRow b {
+  font-size: 2.12cqw;
+  text-align: center;
+  padding: 0.85cqw 0;
+  border-radius: 1cqw;
+  font-weight: 550;
+  color: white;
+  grid-column: 2/4;
+  background: #744deb;
+  transform-origin: 0 50%;
+}
+.leaveRow:nth-child(4) i {
+  background: #c8eae4;
+}
+.leaveRow:nth-child(4) b {
+  background: #257867;
+  grid-column: 4/7;
+}
+.leaveRow:nth-child(5) i {
+  background: #cbd6ff;
+}
+.leaveRow:nth-child(5) b {
+  background: #455ba3;
+  grid-column: 3/5;
+}
+.demoDeck {
+  color: white;
+  background: #232b44;
+}
+.slideTop {
+  background: #181e34;
+  font: 2.4cqw var(--mono);
+  min-height: 20%;
+  border: 0;
+  z-index: 1;
+}
+.slideTop > svg {
+  color: #84f0dc;
+  font-size: 3.3cqw;
+}
+.slideTop span {
+  margin-left: auto;
+}
+.demoQuarter,
+.demoDeck strong,
+.newHires {
+  margin-left: 4.5cqw;
+  z-index: 1;
+}
+.demoQuarter {
+  font: 600 2.34cqw var(--mono);
+  letter-spacing: 0.08em;
+  color: #84f0dc;
+  margin-top: 4.7cqw;
+}
+.demoDeck strong {
+  font-size: 6.5cqw;
+  letter-spacing: -0.052em;
+  margin-block: 1.12cqw;
+}
+.newHires {
+  font-size: 2.95cqw;
+  color: #e3e7f5;
+}
+.slideTicks {
+  background:
+    linear-gradient(90deg, #84f0dc 4.2cqw, transparent 4.2cqw),
+    repeating-linear-gradient(90deg, #717894 0 4.2cqw, transparent 4.2cqw 5cqw);
+  margin: 3.75cqw 4.5cqw;
+  width: 29.2cqw;
+  height: 0.45cqw;
+}
+.demoDeck > svg {
+  position: absolute;
+  width: 51cqw;
+  top: 8cqw;
+  left: 49cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace:not(.still) .featureFrame .leadWindow {
+    transition: transform 0.7s var(--ease);
+  }
+  .workspace:not(.still) .demoPage,
+  .workspace:not(.still) .demoPrompt {
+    transition: transform 0.6s var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .workspace:not(.still) .leadProject:has(a:hover) .leadWindow {
+      transform: translate(-2%, -9%) rotate(0) scale(1.055);
+    }
+    .workspace:not(.still) .leadProject:has([data-number]:hover) .demoPage {
+      transform: scale(1.045) rotate(-1deg);
+    }
+    .workspace:not(.still) .leadProject:has([data-number]:hover) .demoPrompt {
+      transform: translateY(-11%);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .workspace:not(.still) .coverFrame {
+      animation: portraitDeparture linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+    .workspace:not(.still) .leadProject .leadScene:has(.orbit) {
+      animation: planetTravel linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .workspace:not(.still) .bioPhotos a {
+      animation: printPanel ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+@keyframes portraitDeparture {
+  to {
+    translate: 0 15%;
+    opacity: 0.22;
+  }
+}
+@keyframes planetTravel {
+  to {
+    translate: 0 -12%;
+  }
+}
+@keyframes printPanel {
+  0% {
+    clip-path: inset(0 0 68%);
+    translate: 0 22px;
+  }
+  100% {
+    clip-path: inset(0);
+    translate: 0;
+  }
+}
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    clip-path: inset(0 0 70%);
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    clip-path: inset(0);
+  }
+}
+@keyframes orbitIn {
+  from {
+    transform: scale(0.8) rotate(-12deg);
+    opacity: 0.3;
+  }
+}
+@keyframes screenIn {
+  from {
+    translate: 0 90%;
+    opacity: 0.2;
+  }
+}
+@keyframes inputText {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sendPrompt {
+  50% {
+    transform: scale(0.8);
+  }
+}
+@keyframes paperIn {
+  from {
+    transform: translateY(12%) scale(0.94);
+    opacity: 0;
+  }
+}
+@keyframes paintBar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes strokeIn {
+  from {
+    stroke-dashoffset: 100;
+  }
+}

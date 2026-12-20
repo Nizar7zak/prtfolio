@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial,Helvetica,sans-serif" fill="#191933">
+<title>Illustrative concept with sample data</title>
+<defs>
+<radialGradient id="wash" cx="90%" cy="74%" r="93%"><stop stop-color="#82d2dc"/><stop offset="1" stop-color="#e4f8fe"/></radialGradient>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#362156" opacity=".2"/></pattern>
+<filter id="shadow" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="19" flood-color="#372452" flood-opacity=".16"/></filter>
+<linearGradient id="violet" x2=".8" y2="1"><stop stop-color="#8f6bfa"/><stop offset="1" stop-color="#5535d9"/></linearGradient>
+<clipPath id="paper"><rect x="117" y="228" width="1046" height="492" rx="28"/></clipPath>
+</defs>
+<rect width="1280" height="800" fill="url(#wash)"/>
+<rect width="1280" height="800" fill="url(#grid)"/>
+<path d="M640 153V241" stroke="#6e4db8" stroke-width="4" stroke-dasharray="6 8"/>
+<rect x="169" y="47" width="942" height="115" rx="27" fill="#201b38" filter="url(#shadow)"/>
+<path d="M237 73Q239 101 266 104Q239 107 237 135Q234 107 207 104Q234 101 237 73M263 66Q264 78 277 79Q264 80 263 93Q262 80 249 79Q262 78 263 66" fill="#84f0dc"/>
+<text x="297" y="117" font-size="36" font-weight="500" letter-spacing="-.85" fill="white">Show hiring by month and team.</text>
+<circle cx="1051" cy="104" r="32" fill="#84f0dc"/>
+<path d="M1037 104h28m-12-12 12 12-12 12" fill="none" stroke="#261e39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="117" y="228" width="1046" height="492" rx="28" fill="white" filter="url(#shadow)"/>
+<g clip-path="url(#paper)"><rect x="117" y="228" width="1046" height="99" fill="#20283f"/>
+<text x="169" y="292" font-size="40" font-weight="bold" fill="white" letter-spacing="-1.5">Hiring dashboard</text>
+<rect x="912" y="248" width="193" height="58" rx="13" fill="#363f56"/>
+<text x="938" y="286" font-size="27" fill="white">Quarter 1</text>
+<path d="M1058 273l10 10 10-10" stroke="white" stroke-width="3" fill="none"/>
+<text x="175" y="398" font-size="27" font-weight="bold" fill="#575875">New hires</text>
+<path d="M659 381v284" stroke="#e9e8eb" stroke-width="2"/>
+<path d="M175 612h430" stroke="#d9dbe3" stroke-width="3"/>
+<g transform="translate(207,0)"><rect x="0" y="516" width="82" height="96" rx="10" fill="#9d93ff"/>
+<text x="41" y="499" text-anchor="middle" font-size="30" font-weight="bold">6</text><text x="41" y="654" font-size="27" text-anchor="middle">Jan</text></g><g transform="translate(351,0)"><rect x="0" y="484" width="82" height="128" rx="10" fill="#557bea"/>
+<text x="41" y="467" text-anchor="middle" font-size="30" font-weight="bold">8</text><text x="41" y="654" font-size="27" text-anchor="middle">Feb</text></g><g transform="translate(495,0)"><rect x="0" y="452" width="82" height="160" rx="10" fill="#42c5a0"/>
+<text x="41" y="435" text-anchor="middle" font-size="30" font-weight="bold">10</text><text x="41" y="654" font-size="27" text-anchor="middle">Mar</text></g>
+<text x="714" y="398" font-size="27" font-weight="bold" fill="#575875">By team</text>
+<g transform="translate(0 459)"><text x="714" y="0" font-size="29">Engineering</text><text x="1100" y="0" font-size="29" text-anchor="end" font-weight="bold">12</text><rect x="714" y="18" width="386" height="14" rx="7" fill="#f0edf4"/><rect x="714" y="18" width="386" height="14" rx="7" fill="#5640c8"/></g><g transform="translate(0 541)"><text x="714" y="0" font-size="29">Design</text><text x="1100" y="0" font-size="29" text-anchor="end" font-weight="bold">7</text><rect x="714" y="18" width="386" height="14" rx="7" fill="#f0edf4"/><rect x="714" y="18" width="225" height="14" rx="7" fill="#5640c8"/></g><g transform="translate(0 623)"><text x="714" y="0" font-size="29">Operations</text><text x="1100" y="0" font-size="29" text-anchor="end" font-weight="bold">5</text><rect x="714" y="18" width="386" height="14" rx="7" fill="#f0edf4"/><rect x="714" y="18" width="161" height="14" rx="7" fill="#5640c8"/></g></g>
+<text x="640" y="772" text-anchor="middle" font-family="Consolas,monospace" font-size="21" font-weight="600" fill="#514764" letter-spacing="3">CONCEPT PREVIEW  /  SAMPLE DATA</text>
+</svg>

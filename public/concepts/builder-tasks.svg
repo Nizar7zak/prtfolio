@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial,Helvetica,sans-serif" fill="#191933">
+<title>Illustrative concept with sample data</title>
+<defs>
+<radialGradient id="wash" cx="90%" cy="74%" r="93%"><stop stop-color="#afa4ff"/><stop offset="1" stop-color="#f5f3ff"/></radialGradient>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#362156" opacity=".2"/></pattern>
+<filter id="shadow" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="19" flood-color="#372452" flood-opacity=".16"/></filter>
+<linearGradient id="violet" x2=".8" y2="1"><stop stop-color="#8f6bfa"/><stop offset="1" stop-color="#5535d9"/></linearGradient>
+<clipPath id="paper"><rect x="117" y="228" width="1046" height="492" rx="28"/></clipPath>
+</defs>
+<rect width="1280" height="800" fill="url(#wash)"/>
+<rect width="1280" height="800" fill="url(#grid)"/>
+<path d="M640 153V241" stroke="#6e4db8" stroke-width="4" stroke-dasharray="6 8"/>
+<rect x="169" y="47" width="942" height="115" rx="27" fill="#201b38" filter="url(#shadow)"/>
+<path d="M237 73Q239 101 266 104Q239 107 237 135Q234 107 207 104Q234 101 237 73M263 66Q264 78 277 79Q264 80 263 93Q262 80 249 79Q262 78 263 66" fill="#c3b4ff"/>
+<text x="297" y="117" font-size="36" font-weight="500" letter-spacing="-.85" fill="white">Create an onboarding checklist.</text>
+<circle cx="1051" cy="104" r="32" fill="#c3b4ff"/>
+<path d="M1037 104h28m-12-12 12 12-12 12" fill="none" stroke="#261e39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="117" y="228" width="1046" height="492" rx="28" fill="white" filter="url(#shadow)"/>
+<g clip-path="url(#paper)"><rect x="168" y="264" width="60" height="60" rx="16" fill="url(#violet)"/>
+<g fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"><rect x="182" y="281" width="32" height="28" rx="5"/><path d="M183 290h30M190 277v8m15-8v8"/></g>
+<text x="250" y="308" font-size="42" letter-spacing="-1.6" font-weight="bold">New hire checklist</text>
+<rect x="841" y="264" width="269" height="60" rx="30" fill="#e0f7ed"/>
+<path d="M892 297l-8 8a10 10 0 0 1-14-14l8-8M882 291l8-8a10 10 0 0 1 14 14l-8 8M880 301l14-14" fill="none" stroke="#0b7057" stroke-width="3.5" stroke-linecap="round"/>
+<text x="923" y="304" font-size="30" font-weight="bold" fill="#0b7057">Bayzat API</text>
+<path d="M117 359H1163" stroke="#e9e6f2" stroke-width="2"/><circle cx="359" cy="538" r="113" fill="none" stroke="#edeaf8" stroke-width="32"/>
+<circle cx="359" cy="538" r="113" fill="none" stroke="url(#violet)" stroke-dasharray="475 710" stroke-linecap="round" stroke-width="32" transform="rotate(-90 359 538)"/>
+<text x="359" y="558" font-size="66" font-weight="bold" text-anchor="middle" letter-spacing="-3">67%</text>
+<g transform="translate(0 440)"><rect x="553" y="-39" width="550" height="78" rx="15" fill="#f6f5fc"/><rect x="581" y="-17" width="34" height="34" rx="10" fill="#7655ea" stroke="#7655ea" stroke-width="3"/><path d="M589 0l7 7 12-14" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="none"/><text x="638" y="11" font-size="31" font-weight="bold">Set up email</text></g>
+<g transform="translate(0 538)"><rect x="553" y="-39" width="550" height="78" rx="15" fill="#f6f5fc"/><rect x="581" y="-17" width="34" height="34" rx="10" fill="#7655ea" stroke="#7655ea" stroke-width="3"/><path d="M589 0l7 7 12-14" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="none"/><text x="638" y="11" font-size="31" font-weight="bold">Prepare laptop</text></g>
+<g transform="translate(0 636)"><rect x="553" y="-39" width="550" height="78" rx="15" fill="#f6f5fc"/><rect x="581" y="-17" width="34" height="34" rx="10" fill="white" stroke="#b5aecb" stroke-width="3"/><text x="638" y="11" font-size="31" font-weight="bold">Meet the team</text></g></g>
+<text x="640" y="772" text-anchor="middle" font-family="Consolas,monospace" font-size="21" font-weight="600" fill="#514764" letter-spacing="3">CONCEPT PREVIEW  /  SAMPLE DATA</text>
+</svg>

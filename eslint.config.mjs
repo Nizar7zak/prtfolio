@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "public/arcade/**",
+    "game-source/**",
     "next-env.d.ts",
   ]),
 ]);

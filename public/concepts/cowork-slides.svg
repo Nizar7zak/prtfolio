@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial,Helvetica,sans-serif" fill="#191933">
+<title>Illustrative concept with sample data</title>
+<defs>
+<radialGradient id="wash" cx="90%" cy="74%" r="93%"><stop stop-color="#82d2dc"/><stop offset="1" stop-color="#e4f8fe"/></radialGradient>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.4" fill="#362156" opacity=".2"/></pattern>
+<filter id="shadow" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="19" flood-color="#372452" flood-opacity=".16"/></filter>
+<linearGradient id="violet" x2=".8" y2="1"><stop stop-color="#8f6bfa"/><stop offset="1" stop-color="#5535d9"/></linearGradient>
+<clipPath id="paper"><rect x="117" y="228" width="1046" height="492" rx="28"/></clipPath>
+</defs>
+<rect width="1280" height="800" fill="url(#wash)"/>
+<rect width="1280" height="800" fill="url(#grid)"/>
+<path d="M640 153V241" stroke="#6e4db8" stroke-width="4" stroke-dasharray="6 8"/>
+<rect x="169" y="47" width="942" height="115" rx="27" fill="#201b38" filter="url(#shadow)"/>
+<path d="M237 73Q239 101 266 104Q239 107 237 135Q234 107 207 104Q234 101 237 73M263 66Q264 78 277 79Q264 80 263 93Q262 80 249 79Q262 78 263 66" fill="#84f0dc"/>
+<text x="297" y="117" font-size="36" font-weight="500" letter-spacing="-.85" fill="white">Turn hiring.csv into a slide deck.</text>
+<circle cx="1051" cy="104" r="32" fill="#84f0dc"/>
+<path d="M1037 104h28m-12-12 12 12-12 12" fill="none" stroke="#261e39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="117" y="228" width="1046" height="492" rx="28" fill="white" filter="url(#shadow)"/>
+<g clip-path="url(#paper)"><rect x="117" y="228" width="1046" height="492" fill="#20283f"/>
+<g fill="none" stroke-width="61">
+<circle cx="1056" cy="573" r="321" stroke="#9d93ff"/>
+<circle cx="1056" cy="573" r="257" stroke="#5685ef"/>
+<circle cx="1056" cy="573" r="193" stroke="#99d7fa"/>
+<circle cx="1056" cy="573" r="129" stroke="#74d5ba"/>
+</g>
+<rect x="117" y="228" width="1046" height="82" fill="#161e33"/>
+<path d="M174 252h26l13 13v23h-39zM200 252v13h13" stroke="#84f0dc" stroke-width="3" fill="none"/>
+<text x="230" y="279" font-size="28" fill="#fff7df">hiring.csv</text>
+<text x="1100" y="279" font-size="25" text-anchor="end" fill="white" font-family="monospace">01 / 06</text>
+<text x="182" y="402" font-size="27" font-weight="bold" fill="#84f0dc" letter-spacing="5">Q1   /   PEOPLE</text>
+<text x="178" y="507" font-size="85" font-weight="bold" fill="white" letter-spacing="-4">Hiring review</text>
+<text x="183" y="579" font-size="36" fill="#dadced">24 new hires across 3 teams</text>
+<rect x="183" y="662" width="49" height="6" fill="#84f0dc" rx="3"/><rect x="243" y="662" width="49" height="6" fill="#596375" rx="3"/><rect x="303" y="662" width="49" height="6" fill="#596375" rx="3"/><rect x="363" y="662" width="49" height="6" fill="#596375" rx="3"/><rect x="423" y="662" width="49" height="6" fill="#596375" rx="3"/><rect x="483" y="662" width="49" height="6" fill="#596375" rx="3"/></g>
+<text x="640" y="772" text-anchor="middle" font-family="Consolas,monospace" font-size="21" font-weight="600" fill="#514764" letter-spacing="3">CONCEPT PREVIEW  /  SAMPLE DATA</text>
+</svg>

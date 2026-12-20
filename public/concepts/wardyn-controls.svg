@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title">
+<title id="title">Wardyn • AI agent controls</title>
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.45" fill="#91a5fa" opacity=".35"/></pattern>
+ <radialGradient id="halo"><stop stop-color="#4b4aae"/><stop offset="1" stop-color="#11172e"/></radialGradient>
+ <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#bac2ff" stop-opacity=".4"/><stop offset="1" stop-color="#272179" stop-opacity=".35"/></linearGradient>
+ <g id="plane" stroke-linejoin="round"><path fill="#393697" stroke="#9199ec" d="m-207 0 207 112 207-112v18L0 130-207 18Z"/><path d="M0-112 207 0 0 112-207 0Z" fill="url(#glass)" stroke="#d4d9ff"/><path d="M0-89 165 0 0 89-165 0Z" stroke-dasharray="5 7" stroke="#afb7ff" fill="none"/></g>
+</defs>
+<rect width="1280" height="800" fill="#11172e"/>
+<circle cx="640" cy="415" r="401" fill="url(#halo)"/>
+<rect width="1280" height="800" fill="url(#dots)"/>
+<g fill="#f4f4ff" font-family="Arial,sans-serif">
+ <text x="64" y="95" font-size="62" font-weight="bold" letter-spacing="-3">Wardyn</text>
+ <text x="1216" y="90" font-size="25" text-anchor="end" font-family="monospace" fill="#c0c2ff" letter-spacing="3">AI AGENT CONTROLS</text>
+ <path d="M64 133H1216" stroke="#7985c7" opacity=".6"/>
+ <g fill="none" stroke-width="3" stroke="#8793e8"><path d="M68 295H322L455 371M1212 295H958L825 371M68 582H322L455 506M1212 582H958L825 506"/>
+ <path stroke="#dfff7b" stroke-width="6" d="M68 295h53m1091 0h-53M68 582h53m1091 0h-53"/></g>
+ <g font-size="38" font-weight="600" letter-spacing="-1.3">
+ <text x="66" y="266">Credential vault</text><text x="1214" y="266" text-anchor="end">Sandbox</text>
+ <text x="66" y="640">Tool permissions</text><text x="1214" y="640" text-anchor="end">Spending cap</text>
+ </g>
+</g>
+<g transform="translate(640,432)" stroke-width="2.5">
+ <use href="#plane" y="100"/><use href="#plane" y="40"/>
+ <g fill="none" stroke-dasharray="5 5" stroke="#b4bafd"><path d="M-207-60v160M207-60v160M0 47v153"/></g>
+ <use href="#plane" y="-25"/><use href="#plane" y="-85"/>
+ <g stroke="#e0ff94" stroke-linecap="round" stroke-linejoin="round">
+   <path d="m0-209 79 31v60c0 43-33 79-79 100-46-21-79-57-79-100v-60Z" fill="#1f2948" stroke-width="6"/>
+   <path d="m-32-117 23 23 44-49" fill="none" stroke-width="13"/>
+ </g>
+ <g fill="#e0ff94"><circle cx="-207" cy="-85" r="7"/><circle cx="207" cy="-85" r="7"/><circle cx="-207" cy="100" r="7"/><circle cx="207" cy="100" r="7"/><circle cx="0" cy="213" r="7"/></g>
+</g>
+</svg>

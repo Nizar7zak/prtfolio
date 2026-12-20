@@ -1,0 +1,460 @@
+#projects {
+  background: #0c0e12;
+  justify-content: flex-start;
+  padding-block: clamp(34px, 5cqw, 92px) max(110px, 8cqw);
+  border-top: 1px solid #2b3039;
+}
+main > section:focus {
+  outline: none;
+}
+.workTitle,
+.switchProject,
+.switchProject button,
+.outlinks button {
+  display: flex;
+  align-items: center;
+}
+.workTitle {
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: clamp(28px, 4.3cqw, 64px);
+}
+.workTitle h2 {
+  font-size: clamp(50px, 8.5cqw, 132px);
+  margin: 14px 0 0;
+  letter-spacing: -0.067em;
+  line-height: 0.95;
+}
+.switchProject button {
+  font: clamp(12px, 1.22cqw, 18px) var(--mono);
+  color: #cad0de;
+  padding: 0 14px;
+  gap: 9px;
+  border: 1px solid #424956;
+  border-radius: 6px;
+  height: 42px;
+  justify-content: center;
+}
+.switchProject button svg {
+  font-size: 17px;
+}
+.switchProject button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.azrVisual {
+  margin: 0;
+}
+.azrVisual figcaption {
+  font: 13px var(--mono);
+  margin-top: 18px;
+}
+.azrMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  color: #c6d7ff;
+  background: #161d36;
+  aspect-ratio: 1.65;
+  letter-spacing: -0.065em;
+  font-weight: 680;
+  font-size: 6cqw;
+}
+.azrMark svg {
+  width: 1em;
+}
+.switchProject {
+  gap: 10px;
+  color: var(--accent);
+  font: 14px var(--mono);
+  padding: 0 0 clamp(18px, 2.4cqw, 42px);
+  border-bottom: 1px solid #333946;
+  margin: 0 0 clamp(34px, 5cqw, 84px);
+}
+.switchProject button {
+  width: 44px;
+  padding: 0;
+}
+.switchProject .goIndex {
+  width: auto;
+  margin-right: auto;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+}
+.switchProject .goIndex:hover {
+  text-decoration: underline;
+}
+.switchProject span {
+  margin-right: 9px;
+}
+.workShowcase {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  align-items: start;
+  gap: 4cqw;
+}
+.casecopy h2 {
+  font:
+    510 clamp(35px, 4.65cqw, 82px)/0.99 Inter,
+    sans-serif;
+  letter-spacing: -0.065em;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.caseType {
+  font: clamp(12px, 1.23cqw, 18px)/1.4 var(--mono);
+  color: var(--accent);
+  margin: 12px 0 23px;
+}
+.casecopy p {
+  font-size: clamp(15px, 1.6cqw, 23px);
+  margin: 11px 0 18px;
+  line-height: 1.55;
+}
+.casecopy p:nth-of-type(2) {
+  color: #eceff4;
+}
+.casecopy input {
+  background: transparent;
+  width: 100%;
+  border: 1px solid var(--line);
+  font: 12px var(--mono);
+  padding: 10px;
+}
+.caseActions .outlinks {
+  flex-wrap: wrap;
+}
+.outlinks button {
+  font: 13px var(--mono);
+  gap: 8px;
+}
+.outlinks button:hover:not(.exampleBtn) {
+  color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace:not(.still) .workIndex a :is(img, svg) {
+    transition:
+      scale 0.4s,
+      translate 0.3s,
+      color 0.2s;
+  }
+  .workspace:not(.still) .workIndex a:is(:hover, :focus-visible) > svg {
+    translate: 3px -3px;
+  }
+  .workspace:not(.still) .workShowcase .casecopy {
+    animation: rise 0.28s both;
+  }
+}
+@container (max-width:830px) {
+  .workShowcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .casecopy h2 {
+    font-size: clamp(38px, 7cqw, 59px);
+    margin-bottom: 8px;
+  }
+  .caseType {
+    margin: 7px 0 14px;
+  }
+  .casecopy p {
+    margin: 7px 0 12px;
+    max-width: 56ch;
+  }
+  .casecopy > p:first-of-type {
+    display: none;
+  }
+  .casecopy .chips {
+    margin-bottom: 16px;
+  }
+  .switchProject {
+    font-size: 12px;
+  }
+}
+@container (max-width:585px) {
+  .azrMark {
+    font-size: 13cqw;
+  }
+  .switchProject {
+    margin-bottom: 26px;
+  }
+  .switchProject button {
+    width: 39px;
+    height: 39px;
+  }
+  .switchProject span {
+    margin-right: 2px;
+  }
+  .casecopy .caseActions .outlinks button:not(.exampleBtn) span {
+    display: none;
+  }
+  .workShowcase {
+    gap: 19px;
+  }
+  .caseActions .outlinks {
+    font-size: 12px;
+  }
+}
+.gallery {
+  min-width: 0;
+}
+.browserPreview {
+  border: 1px solid #393f4c;
+  background: #171b22;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px #08070555;
+}
+.browserBar,
+.browserBar a,
+.leds,
+.frameControls,
+.frameControls div,
+.gallery button,
+.lightTitle,
+.lightTitle a {
+  display: flex;
+  align-items: center;
+}
+.browserBar {
+  height: 40px;
+  padding: 0 8px 0 15px;
+  justify-content: space-between;
+  gap: 8px;
+}
+.browserBar a,
+.lightTitle a {
+  gap: 8px;
+  color: #e2e8f5;
+  font: 12px var(--mono);
+}
+.browserBar a:hover,
+.lightTitle a:hover,
+.gallery button:hover {
+  color: var(--accent);
+}
+.browserBar a svg {
+  font-size: 14px;
+}
+.leds {
+  gap: 6px;
+}
+.leds i {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #ec9685;
+}
+.leds i:nth-child(2) {
+  background: #f1d88a;
+}
+.leds i:nth-child(3) {
+  background: #80e5ac;
+}
+.gallery button {
+  justify-content: center;
+}
+.browserBar button,
+.lightTitle button {
+  font-size: 16px;
+  width: 36px;
+  height: 36px;
+}
+.gallery button:focus-visible {
+  outline-offset: -3px;
+}
+.gallery .browserImage {
+  width: 100%;
+  aspect-ratio: 1.5;
+  position: relative;
+  cursor: zoom-in;
+  background: #fff;
+  overflow: hidden;
+}
+.gallery .browserImage,
+.lightStage:not(.zoomed) .magnifier {
+  touch-action: pan-y pinch-zoom;
+}
+.gallery .browserImage:focus-visible {
+  outline: 3px solid #375597;
+  z-index: 1;
+}
+.gallery .capture-dozny {
+  background: #f8f7f4;
+  aspect-ratio: 1440/1156;
+}
+.gallery .capture-evnno {
+  background: #000;
+}
+.browserImage img,
+.magnifier img {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.22s ease-in-out;
+}
+.gallery img.on {
+  opacity: 1;
+}
+.frameControls {
+  margin-top: 12px;
+  gap: 6px;
+}
+.frameControls div {
+  margin-right: auto;
+  gap: 12px;
+  font: 13px var(--mono);
+  color: #edf1fa;
+}
+.frameControls span {
+  font-size: 12px;
+  color: var(--accent);
+}
+.frameControls button {
+  height: 38px;
+  width: 42px;
+  font-size: 19px;
+  border: 1px solid #5d6879;
+  border-radius: 6px;
+  background: #1b202a;
+}
+.frameControls button:hover {
+  border-color: var(--accent);
+}
+.lightbox {
+  padding: 0;
+  background: transparent;
+  color: white;
+  max-height: none;
+  max-width: none;
+  border: none;
+  overflow: visible;
+  width: min(96vw, 1550px);
+}
+.lightbox::backdrop {
+  backdrop-filter: blur(12px);
+  background: #080b10ed;
+}
+.lightContent {
+  height: 94vh;
+  height: 94dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  animation: rise 0.2s both;
+}
+.lightTitle {
+  gap: 12px;
+  padding: 0 2px;
+}
+.lightTitle strong {
+  margin-right: auto;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  font-size: 20px;
+}
+.lightTitle button {
+  font-size: 21px;
+}
+.lightStage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.magnifier {
+  cursor: zoom-in;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.zoomed .magnifier {
+  cursor: zoom-out;
+  width: max(130%, 1140px);
+  height: auto;
+  display: block;
+}
+.zoomed img {
+  display: none;
+}
+.zoomed img.on {
+  display: block;
+  position: relative;
+  height: auto;
+}
+.lightContent .frameControls {
+  margin: 0;
+}
+
+.gallery .browserImage.solo,
+.gallery :is(.capture-4co, .capture-loi, .capture-builder, .capture-cowork) {
+  aspect-ratio: 8/5;
+}
+.conceptTag {
+  font: 12px var(--mono);
+  color: var(--accent);
+}
+.quick {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.quick button {
+  padding-inline: 6px;
+}
+.workspace.still
+  :is(.browserImage img, .magnifier img, .casecopy, .lightContent) {
+  animation: none !important;
+  transition: none !important;
+}
+@container (max-width:510px) {
+  .browserBar a,
+  .conceptTag {
+    font-size: 11px;
+  }
+  .leds {
+    gap: 3px;
+  }
+  .leds i {
+    width: 5px;
+    height: 5px;
+  }
+  .frameControls div {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .frameControls span {
+    font-size: 10px;
+  }
+  .frameControls button {
+    width: 36px;
+  }
+  .lightTitle {
+    gap: 4px;
+  }
+  .lightTitle strong {
+    font-size: 15px;
+  }
+  .lightTitle a {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .lightTitle button {
+    flex-shrink: 0;
+  }
+  .lightContent {
+    height: 86dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightContent {
+    animation: none !important;
+  }
+}

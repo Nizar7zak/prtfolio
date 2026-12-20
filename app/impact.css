@@ -1,0 +1,197 @@
+.impact.chapter {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 5cqw;
+  align-items: start;
+  justify-content: stretch;
+  padding-block: clamp(48px, 6.7cqw, 134px) max(110px, 9cqw);
+  background:
+    radial-gradient(
+      ellipse at 14% 51%,
+      rgb(var(--signal) / 0.07),
+      transparent 54%
+    ),
+    var(--ink);
+}
+.impactIntro {
+  position: sticky;
+  top: clamp(34px, 6cqh, 90px);
+}
+.impactIntro h2 {
+  font:
+    510 clamp(35px, 6cqw, 108px)/0.99 Inter,
+    sans-serif;
+  letter-spacing: -0.074em;
+  margin: 2.2cqw 0 0 -0.04em;
+}
+.impactIntro h2 span {
+  color: var(--accent);
+}
+.storyPixels {
+  display: block;
+  color: var(--accent);
+  width: min(96%, 44cqh);
+  height: auto;
+  margin: clamp(34px, 5cqw, 85px) 0 0;
+  filter: drop-shadow(0 0 16px rgb(var(--signal) / 0.1));
+}
+.impactStories article {
+  border-top: 1px solid rgb(191 207 233/0.23);
+  padding: clamp(20px, 2.6cqw, 54px) 0;
+}
+.impactStories article:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.impactStories article:last-child {
+  padding-bottom: 0;
+}
+.impactStories h3 {
+  font-size: clamp(23px, 2.85cqw, 46px);
+  font-weight: 520;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.impactStories p {
+  font-size: clamp(15px, 1.56cqw, 24px);
+  line-height: 1.56;
+  color: #c1c8d6;
+  margin: 12px 0 0.7em;
+  letter-spacing: -0.012em;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+.impactStories strong {
+  font-weight: 550;
+  color: #f2f5fc;
+}
+.impactStories a,
+.impactLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  gap: 12px;
+  color: var(--accent);
+  font: clamp(12px, 1.25cqw, 18px)/1.4 var(--mono);
+}
+.impactLink {
+  color: var(--on-paper);
+  margin: -2px 0 15px;
+}
+.impactStories a:hover,
+.impactLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.impactStories a svg,
+.impactLink svg {
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace:not(.still) .storyPixels rect {
+    transform-origin: center;
+    transform-box: fill-box;
+    transition-property: opacity, width, height;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.16, 0.84, 0.24, 1);
+  }
+  .workspace:not(.still) .storyPixels.assembled rect {
+    animation: formPixel 0.68s cubic-bezier(0.24, 0.83, 0.15, 1) backwards;
+  }
+  .workspace:not(.still) .impactStories a svg {
+    transition: transform 0.25s;
+  }
+  .workspace:not(.still) .impactStories a:is(:hover, :focus-visible) svg {
+    transform: translate(3px, -3px);
+  }
+  @keyframes formPixel {
+    0% {
+      transform: translateY(-25px) scale(0.2);
+      opacity: 0;
+    }
+    70% {
+      transform: translateY(0) scale(1.14);
+    }
+  }
+}
+@container (max-width:690px) {
+  .impact.chapter {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .impactIntro {
+    display: grid;
+    position: static;
+    grid-template-columns: 1fr 27%;
+    gap: 0 6px;
+    align-items: center;
+  }
+  .impactIntro .filelabel {
+    font-size: 11px;
+  }
+  .impactIntro h2 {
+    font-size: 9.3cqw;
+    grid-column: 1;
+    margin-top: 16px;
+  }
+  .storyPixels {
+    margin: 0;
+    width: 100%;
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .impactStories article {
+    padding-block: 27px;
+  }
+  .impactStories p {
+    font-size: 16px;
+  }
+  .impactStories a {
+    font-size: 13px;
+  }
+  .impactLink {
+    margin: 0;
+  }
+}
+
+.consoleTitle .paletteControl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 11px;
+  min-height: 36px;
+}
+.consoleTitle .paletteControl svg {
+  fill: currentColor;
+  font-size: 13px;
+}
+.consoleTitle .paletteControl:hover {
+  color: white;
+}
+@container (max-width:290px) {
+  .paletteControl span {
+    display: none;
+  }
+}
+@container (min-width:923px) and (max-width:1030px) {
+  header nav button {
+    padding-inline: 1.06cqw;
+    gap: 7px;
+  }
+}
+@container (min-width:691px) and (max-width:810px) {
+  header nav button {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+header nav button:nth-child(5):not([aria-current]) svg,
+.fileList button:nth-child(5) svg {
+  color: var(--accent);
+}
+header nav button[aria-current],
+.fileList button[aria-current] {
+  background: rgb(var(--signal) / 0.115);
+}

@@ -1,0 +1,380 @@
+.caseActions,
+.exampleBtn,
+.exampleTop,
+.exampleTop button,
+.exPanel small,
+.nextExample,
+.exStatus,
+.exStatus span,
+.exCard label {
+  display: flex;
+  align-items: center;
+}
+.caseActions {
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 23px;
+}
+.exampleBtn {
+  font: 13px var(--mono);
+  gap: 12px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #0c0e12;
+  padding: 0 12px;
+  height: 40px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.exampleBtn:hover {
+  background: #e3ebff;
+}
+.exampleBtn:focus-visible {
+  outline-color: var(--accent);
+}
+.caseActions .outlinks {
+  margin: 0;
+  gap: 16px;
+}
+.caseActions .outlinks :is(a, button) {
+  white-space: nowrap;
+  min-height: 38px;
+}
+.caseActions:has(.exampleBtn) .outlinks button:not(:has(.copied)) span {
+  display: none;
+}
+.caseActions .outlinks button svg {
+  font-size: 16px;
+}
+.example {
+  width: min(970px, 94vw);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  color: #f4f6fa;
+  background: #111419;
+  border: 1px solid #424955;
+  border-radius: 12px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #555d69 #101218;
+}
+.example::backdrop {
+  background: #090a0ddd;
+  backdrop-filter: blur(9px);
+}
+.exampleTop {
+  background: #1c2129;
+  border-bottom: 1px solid #284248;
+  position: sticky;
+  top: 0;
+  padding: 6px 12px 6px 24px;
+  justify-content: space-between;
+  z-index: 2;
+  font: 14px var(--mono);
+  color: var(--accent);
+}
+.exampleTop i {
+  font-style: normal;
+  color: #b6bfcb;
+}
+.exampleTop button {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  font-size: 21px;
+  color: white;
+}
+.exampleTop button:hover {
+  color: var(--accent);
+}
+.exSpread {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+}
+.exText {
+  padding: clamp(26px, 4vw, 53px) clamp(26px, 3vw, 42px);
+  align-self: center;
+}
+.casecopy .example h3 {
+  font-size: clamp(30px, 3.9vw, 50px);
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.exText h3 span,
+.exText small {
+  color: var(--accent);
+}
+.casecopy .exText p {
+  display: block;
+  font:
+    400 clamp(15px, 1.48vw, 18px)/1.6 Inter,
+    sans-serif;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  color: #d6dce6;
+}
+.example small {
+  font: 12px/1.65 var(--mono);
+}
+.exArt {
+  --paint: #146851;
+  --wash: #e2f7ec;
+  background-color: var(--wash);
+  color: #101d36;
+  background-image: radial-gradient(#1f365329 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  padding: 36px 22px;
+}
+.exArt.sample-bayzat-builder {
+  --wash: #ede9ff;
+  --paint: #5a35ca;
+}
+.exArt.sample-bayzat-cowork {
+  --wash: #e0edfc;
+  --paint: #1954ac;
+}
+.exArt.sample-evnno {
+  --wash: #f3eedb;
+  --paint: #805121;
+}
+.exArt > small {
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: var(--paint);
+  font-weight: 600;
+}
+.exPanel {
+  width: min(100%, 350px);
+}
+.exPanel small {
+  font-size: 13px;
+  gap: 7px;
+}
+.exPanel small svg {
+  font-size: 17px;
+}
+.exSwitch {
+  display: flex;
+  gap: 3px;
+  background: color-mix(in srgb, var(--paint) 11%, white);
+  border-radius: 9px;
+  padding: 4px;
+  margin: 10px 0 16px;
+}
+.exSwitch button {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 0 3px;
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  border-radius: 6px;
+}
+.exSwitch button[aria-pressed="true"],
+.nextExample {
+  color: white;
+  background: var(--paint);
+}
+.exSwitch button:hover:not([aria-pressed="true"]) {
+  background: #ffffffa8;
+}
+.exPanel :focus-visible {
+  outline-color: var(--paint);
+}
+.exCard {
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow:
+    0 10px 32px #0d21411a,
+    0 0 0 1px #0d214111;
+  min-height: 225px;
+  margin-top: 12px;
+}
+.exCard small {
+  color: var(--paint);
+}
+.exCard strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.12;
+  font-weight: 580;
+  letter-spacing: -0.045em;
+  margin: 10px 0 6px;
+  text-wrap: balance;
+}
+.exCard span,
+.exCard label,
+.exStatus {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.exCard hr {
+  border: none;
+  border-top: 1px solid #e5e8f1;
+  margin: 20px 0;
+}
+.exCard label {
+  gap: 8px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.exCard input {
+  accent-color: var(--paint);
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+.exCard .exSwitch {
+  margin: 22px 0 18px;
+}
+.exDay {
+  font-weight: 580;
+  color: var(--paint);
+  font-size: 17px;
+}
+.exCard.slideView {
+  background:
+    radial-gradient(ellipse at 100% 110%, #7a9afc, transparent 56%), #173c8f;
+  color: white;
+}
+.exCard.slideView small {
+  color: #dbeeff;
+}
+.exCard.slideView strong {
+  font-size: clamp(28px, 4.5vw, 42px);
+  margin-top: 42px;
+}
+.exBars {
+  margin-top: 17px;
+}
+.exBars span {
+  display: flex;
+  justify-content: space-between;
+}
+.exBars i {
+  display: block;
+  height: 9px;
+  margin-top: 6px;
+  background: var(--paint);
+  border-radius: 3px;
+}
+.exStatus {
+  gap: 10px;
+  margin-top: 16px;
+  color: #556475;
+}
+.exStatus span {
+  width: 24px;
+  height: 24px;
+  background: #e2e8ed;
+  font: 11px var(--mono);
+  justify-content: center;
+  border-radius: 50%;
+}
+.exStatus.done {
+  color: #062c25;
+  font-weight: 560;
+}
+.done span {
+  color: white;
+  background: #137e59;
+}
+.nextExample {
+  border-radius: 6px;
+  justify-content: center;
+  width: 100%;
+  margin-top: 16px;
+  gap: 12px;
+  font-weight: 550;
+  font-size: 15px;
+  height: 44px;
+}
+.nextExample:hover {
+  background: #563715;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace:not(.still) .example[open] .exCard,
+  .workspace:not(.still) .example[open] .exSpread {
+    animation: rise 0.27s both;
+  }
+  .workspace:not(.still) .exBars i {
+    transform-origin: left;
+    animation: meter 0.48s both;
+  }
+  @keyframes meter {
+    from {
+      transform: scaleX(0.05);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+@container (max-width:830px) {
+  .caseActions {
+    grid-column: 1/-1;
+    margin: 0 0 5px;
+    gap: 10px 20px;
+  }
+  .casecopy h3 {
+    grid-column: 1/-1;
+  }
+  .caseActions .outlinks {
+    gap: 18px;
+  }
+}
+@container (max-width:520px) {
+  .exampleBtn {
+    font-size: 12px;
+    height: 37px;
+  }
+  .caseActions {
+    gap: 12px;
+  }
+  .caseActions .outlinks {
+    gap: 10px;
+  }
+  .caseActions .outlinks button span {
+    display: none;
+  }
+  .caseActions .outlinks button:has(.copied) span {
+    display: inline;
+  }
+  .casecopy .caseType {
+    font-size: 12px;
+  }
+}
+@media (max-width: 750px) {
+  .exSpread {
+    grid-template-columns: 100%;
+  }
+  .exArt {
+    grid-row: 1;
+    padding: 24px 18px 16px;
+    gap: 14px;
+  }
+  .exText {
+    padding: 24px;
+  }
+  .exampleTop {
+    font-size: 12px;
+    padding-left: 16px;
+  }
+  .exCard {
+    min-height: 220px;
+    padding: 20px;
+  }
+  .exSwitch button {
+    font-size: 13px;
+  }
+  .exArt > small {
+    font-size: 11px;
+  }
+}
